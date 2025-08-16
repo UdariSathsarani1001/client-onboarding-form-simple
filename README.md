@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Client Onboarding Form
 
-## Getting Started
+A simple client onboarding form built with **Next.js**, **React Hook
+Form**, and **Zod**.\
+The form collects client details, validates them, and submits to an API
+endpoint defined in an environment variable.
 
-First, run the development server:
+------------------------------------------------------------------------
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Features
+
+-   **Validation**: Powered by Zod + React Hook Form\
+-   **Accessible UX**: Labels, focus states, inline errors, keyboard
+    navigation\
+-   **Form Fields**:
+    -   Full name (2--80 chars, only letters/spaces)\
+    -   Email (valid format)\
+    -   Company name (2--100 chars)\
+    -   Services interested in (multi-select checkboxes)\
+    -   Budget (optional, 100--1,000,000 USD, integer)\
+    -   Project start date (must be today or later)\
+    -   Accept terms (required)\
+-   **UX details**:
+    -   Submit button disabled during submission\
+    -   Values persist on validation errors\
+    -   Success message on 2xx response with submitted summary\
+    -   Error message on non-2xx or network error\
+-   **Environment variable support** via `.env.local`\
+-   **Unit tests** for Zod schema (bonus)\
+-   **Optional**: Pre-filling values from URL query params
+
+------------------------------------------------------------------------
+
+## 🛠️ Tech Stack
+
+-   [Next.js](https://nextjs.org/) (App Router)\
+-   [React Hook Form](https://react-hook-form.com/)\
+-   [Zod](https://zod.dev/)\
+-   [@hookform/resolvers](https://react-hook-form.com/api/useform/#resolver)\
+-   [TypeScript](https://www.typescriptlang.org/)
+
+------------------------------------------------------------------------
+
+## 📂 Project Structure
+
+    src/
+      components/
+        OnboardForm.tsx     # Main form component
+      lib/
+        validation.ts       # Zod schema + types
+      app/
+        page.tsx            # Root page renders the form
+    .env.local              # Environment variables
+    tests/
+      validation.test.ts    # Unit tests for Zod schema
+
+------------------------------------------------------------------------
+
+## ⚙️ Setup
+
+### 1. Clone & install
+
+``` bash
+git clone https://github.com/UdariSathsarani1001/client-onboarding-form-simple.git
+cd client-onboarding-form-simple
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file in the project root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+    NEXT_PUBLIC_ONBOARD_URL=https://jsonplaceholder.typicode.com/posts
 
-## Learn More
+> ⚠️ Must start with `NEXT_PUBLIC_` for client-side access.\
+> This file is ignored by Git by default.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Run locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+``` bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Visit <http://localhost:3000>.
 
-## Deploy on Vercel
+### 4. Run tests
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+``` bash
+npm run test
+```
